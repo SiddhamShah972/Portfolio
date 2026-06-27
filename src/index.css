@@ -1,0 +1,89 @@
+:root {
+  --bg-primary: rgba(49, 51, 56, 0.92);     /* Main Chat */
+  --bg-secondary: rgba(43, 45, 49, 0.93);   /* Channels Sidebar */
+  --bg-tertiary: rgba(30, 31, 34, 0.95);    /* Servers Sidebar */
+  --bg-modifier-hover: rgba(71, 82, 196, 0.3);
+  --bg-modifier-active: rgba(71, 82, 196, 0.5);
+  --bg-modifier-selected: rgba(255, 255, 255, 0.16);
+  --text-normal: #dbdee1;
+  --text-muted: #949ba4;
+  --text-header: #f2f3f5;
+  --text-pure: #ffffff;
+  --brand-color: #5865F2;
+  --brand-color-hover: #4752c4;
+  --scrollbar-thumb: rgba(26, 27, 30, 0.5);
+  --scrollbar-track: rgba(43, 45, 49, 0.5);
+  --divider: hsla(0, 0%, 100%, 0.06);
+  --bg-message-input: rgba(30, 31, 34, 0.8);
+  --bg-base: #2b2d31;
+  --bg-message-hover: rgba(49, 51, 56, 0.7);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --color-online: #23a559;
+}
+
+/* Subtle backdrop blur for glassmorphism without smearing the background */
+#app-layout > div {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important; /* Hide default cursor for our custom Framer Motion cursor */
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-normal);
+  overflow: hidden; /* Prevent body scroll, scrolling will be on specific containers */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Matching Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #000;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Utility to ensure absolute positioning works for app structure */
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Hover Utilities for Channels and Members */
+.hover-bg {
+  transition: background-color 0.1s ease-out, color 0.1s ease-out;
+}
+
+.hover-bg:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.hover-bg:active {
+  background-color: var(--bg-modifier-active);
+}
+
