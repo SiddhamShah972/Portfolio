@@ -2,10 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Gift, Image as ImageIcon, Smile, Settings } from 'lucide-react';
 import MessageEmbed from './MessageEmbed';
 import ArcadeGame from '../Game/ArcadeGame';
-import SplitText from '../Animations/SplitText';
 import TextType from '../Animations/TextType';
 import { profileInfo } from '../../data/portfolioData';
-import { GoogleGenerativeAI } from '@google/generative-ai';
 
 interface ChatAreaProps {
   activeChannel: string;
@@ -15,6 +13,7 @@ interface Message {
   id: string;
   sender: 'user' | 'bot';
   text: string;
+  timestamp?: string;
 }
 
 const ChatArea: React.FC<ChatAreaProps> = ({ activeChannel }) => {

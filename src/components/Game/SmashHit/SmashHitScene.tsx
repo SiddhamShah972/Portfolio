@@ -90,7 +90,7 @@ const SmashHitScene: React.FC<SmashHitSceneProps> = ({ isPlaying, onGameOver, on
         <SynthCity />
       </Physics>
 
-      <EffectComposer disableNormalPass>
+      <EffectComposer>
         <Bloom luminanceThreshold={0.2} luminanceSmoothing={0.9} intensity={1.5} mipmapBlur={false} resolutionScale={0.5} />
         <Vignette eskil={false} offset={0.1} darkness={1.2} />
       </EffectComposer>

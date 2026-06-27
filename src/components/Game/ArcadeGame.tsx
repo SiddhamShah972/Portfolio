@@ -18,7 +18,7 @@ const ArcadeGame: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (isPlaying && !isGameOver) {
       interval = setInterval(() => {
         setTimeLeft(t => Math.max(0, t - 1));
