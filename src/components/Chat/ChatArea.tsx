@@ -20,9 +20,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ activeChannel }) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const envApiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
-  const [apiKey, setApiKey] = useState(envApiKey || localStorage.getItem('gemini_api_key') || '');
-  const [tempApiKey, setTempApiKey] = useState(apiKey);
-  const [showSettings, setShowSettings] = useState(false);
+  const [apiKey] = useState(envApiKey || localStorage.getItem('gemini_api_key') || '');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +47,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ activeChannel }) => {
         setMessages(prev => [...prev, {
           id: Date.now().toString(),
           sender: 'bot',
-          text: "Hi! I am Siddham's AI assistant. To talk to me, please click the Settings gear icon in the chat bar and add your Google Gemini API key!"
+          text: "Hi! I am Siddham's AI assistant. My systems are currently offline because no API key is configured on the server."
         }]);
         setIsTyping(false);
       }, 1000);
@@ -156,12 +154,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ activeChannel }) => {
     }
   };
 
-  const saveApiKey = (e: React.FormEvent) => {
-    e.preventDefault();
-    localStorage.setItem('gemini_api_key', tempApiKey);
-    setApiKey(tempApiKey);
-    setShowSettings(false);
-  };
+
 
   const channelNames: Record<string, string> = {
     'project-alpha': 'face-attendance',
@@ -180,9 +173,6 @@ const ChatArea: React.FC<ChatAreaProps> = ({ activeChannel }) => {
         <span style={{ color: 'var(--text-header)', fontWeight: 600, fontSize: 16 }}>
           {displayChannelName}
         </span>
-        <div style={{ marginLeft: 'auto', cursor: 'pointer', display: envApiKey ? 'none' : 'block' }} onClick={() => setShowSettings(!showSettings)}>
-          <Settings size={20} color={apiKey ? 'var(--brand-color)' : 'var(--text-muted)'} />
-        </div>
       </div>
 
       {activeChannel === 'arcade' ? (
@@ -229,22 +219,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ activeChannel }) => {
 
           {/* Input */}
           <div style={{ padding: '0 16px 24px 16px' }}>
-            {showSettings && (
-              <form onSubmit={saveApiKey} style={{ marginBottom: 16, padding: 16, backgroundColor: 'var(--bg-secondary)', borderRadius: 8, border: '1px solid var(--brand-color)' }}>
-                <div style={{ color: 'var(--text-header)', marginBottom: 8, fontWeight: 600 }}>Gemini API Setup</div>
-                <div style={{ color: 'var(--text-muted)', fontSize: 13, marginBottom: 12 }}>To enable AI responses, please provide a Gemini API key. This is stored locally in your browser.</div>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <input 
-                    type="password"
-                    value={tempApiKey}
-                    onChange={e => setTempApiKey(e.target.value)}
-                    placeholder="Enter your Gemini API key"
-                    style={{ flex: 1, padding: '8px 12px', borderRadius: 4, border: 'none', backgroundColor: 'var(--bg-message-input)', color: 'var(--text-normal)', outline: 'none' }}
-                  />
-                  <button type="submit" style={{ padding: '8px 16px', backgroundColor: 'var(--brand-color)', color: 'var(--text-pure)', border: 'none', borderRadius: 4, cursor: 'pointer', fontWeight: 600 }} className="interactive">Save</button>
-                </div>
-              </form>
-            )}
+
 
             <form onSubmit={handleSend} style={{ 
               backgroundColor: 'var(--bg-secondary)', 

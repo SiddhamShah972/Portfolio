@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import React, { useRef, useEffect } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 
 interface PlayerProps {
   isPlaying: boolean;
@@ -8,6 +8,14 @@ interface PlayerProps {
 
 const Player: React.FC<PlayerProps> = ({ isPlaying, onGameOver }) => {
   const timeRef = useRef(0);
+  const { camera } = useThree();
+
+  useEffect(() => {
+    if (isPlaying) {
+      timeRef.current = 0;
+      camera.position.set(0, 0, 5);
+    }
+  }, [isPlaying, camera]);
   
   useFrame((state, delta) => {
     if (!isPlaying) return;
